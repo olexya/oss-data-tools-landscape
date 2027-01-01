@@ -31,11 +31,6 @@ jobs:
       with:
         node-version: '20'
 
-    - name: Rename JS file to MJS
-      run: |
-        cd img
-        mv generate-diagram.js generate-diagram.mjs
-
     - name: Create package.json
       run: |
         cat > package.json << EOL

@@ -241,7 +241,7 @@ function licenseFamily(license) {
   if (/\b(agpl)\b/.test(l)) return 'Copyleft';
   if (/\b(lgpl)\b/.test(l)) return 'Copyleft';
   if (/\bgpl\b/.test(l)) return 'Copyleft';
-  if (/\b(sspl|bsl|business source|elastic|fsl|rcl|tsl|timescale)\b/.test(l)) return 'Source-available';
+  if (/\b(sspl|bsl|business source|elastic|fsl|rcl|redpanda community|tsl|timescale)\b/.test(l)) return 'Source-available';
   if (/\b(mit|apache|bsd|isc|eupl|mpl|postgresql|zlib|unlicense)\b/.test(l)) return 'Permissive';
   return 'Unknown';
 }

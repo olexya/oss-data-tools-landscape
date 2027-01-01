@@ -2,10 +2,27 @@
 import os
 import re
 import requests
-from datetime import datetime
+from datetime import datetime, timedelta
 import time
 import json
 from typing import Dict, Tuple, Optional, List
+
+# Règle affichée sous les tableaux : >40 contributeurs, >500 étoiles, activité récente.
+MIN_CONTRIBUTORS = 40
+MIN_STARS = 500
+RECENT_ACTIVITY = timedelta(days=365)
+
+
+def meets_criteria(stars, contributors, latest_commit: str, archived: bool) -> str:
+    """Calcule la colonne 'Meets Criteria' à partir des données GitHub."""
+    try:
+        last_activity = datetime.strptime(latest_commit, "%d/%m/%Y")
+    except ValueError:
+        return "No"
+    recent = datetime.now() - last_activity <= RECENT_ACTIVITY
+    ok = stars > MIN_STARS and contributors > MIN_CONTRIBUTORS and recent and not archived
+    return "Yes" if ok else "No"
+
 
 class GithubDataFetcher:
     def __init__(self, token: str):
@@ -42,7 +59,7 @@ class GithubDataFetcher:
         
         return contributors
 
-    def get_repo_info(self, url: str) -> Tuple[str, str, str, str, str, str, str]:
+    def get_repo_info(self, url: str) -> Tuple[str, str, str, str, str, str, str, bool]:
         parts = url.strip().split("/")
         owner, repo = parts[-2], parts[-1]
 
@@ -80,13 +97,13 @@ class GithubDataFetcher:
                         "%Y-%m-%dT%H:%M:%SZ"
                     ).strftime("%d/%m/%Y")
                 
-                return stars, forks, contributors, latest_release, latest_commit, created_at, license_spdx
+                return stars, forks, contributors, latest_release, latest_commit, created_at, license_spdx, data.get("archived", False)
 
-            return "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A"
+            return "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", False
 
         except Exception as e:
             print(f"Error processing {url}: {str(e)}")
-            return "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A"
+            return "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", False
 
 class MarkdownUpdater:
     def __init__(self, github_token: str):
@@ -94,7 +111,7 @@ class MarkdownUpdater:
         self.files_to_update = {
             '01.ingestion_and_transport.md': ['Data Replication', 'Event/Stream Processing','Log Collection and Processing', 'Change Data Capture'],
             '02.storage.md': ['File Layer', 'Object Storage', 'Metadata Layer', 'Data Modeling', 'Vector Storage'],
-            '03.query_and_processing.md': ['Batch Processing', 'Stream Processing', 'Query Engine', 'Dataframe Processing', 'Datawarehouse & OLAP'],
+            '03.query_and_processing.md': ['Batch Processing', 'Stream Processing', 'Query Engine', 'Dataframe Processing', 'Datawarehouse & OLAP', 'Time-Series Database'],
             '04.analysis_and_output.md': ['Framework', 'High-Code', 'Low-Code', 'No-Code', 'Web Analytics'],
             '05.platform_management.md': ['Data Quality', 'Governance', 'Workflow manager', 'Automation', 'Green IT', 'Compliance & Security']
         }
@@ -166,12 +183,24 @@ class MarkdownUpdater:
                         # GitLab/autres forges — ex. Odyssée sur gitlab.adullact.net).
                         if 'github.com' not in row['Link']:
                             continue
-                        stars, forks, contributors, latest_release, latest_commit, created_at, license_spdx = (
+                        stars, forks, contributors, latest_release, latest_commit, created_at, license_spdx, archived = (
                             self.fetcher.get_repo_info(row['Link'])
                         )
+                        # Dépôt injoignable : garder les valeurs connues plutôt que
+                        # d'écraser la ligne avec des 'N/A'.
+                        if stars == "N/A":
+                            print(f"Dépôt injoignable, ligne inchangée : {row['Link']}")
+                            continue
                         row['Stars'] = str(stars)
                         row['Forks'] = str(forks)
-                        row['Contributors'] = str(contributors)
+                        # 0 = échec du comptage : garder le nombre et le critère connus.
+                        if contributors:
+                            row['Contributors'] = str(contributors)
+                            for column in row:
+                                if column.startswith('Meets Criteria'):
+                                    row[column] = meets_criteria(
+                                        stars, contributors, latest_commit, archived
+                                    )
                         row['Last Release'] = latest_release
                         row['Latest Commit'] = latest_commit
                         row['Creation Date'] = created_at
