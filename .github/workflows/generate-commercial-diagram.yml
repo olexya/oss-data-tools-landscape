@@ -13,9 +13,8 @@ permissions:
   contents: write
   actions: write
 
-# Un seul robot écrit dans le dépôt à la fois.
 concurrency:
-  group: repository-writes
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:

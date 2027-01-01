@@ -16,8 +16,14 @@ if git diff --staged --quiet; then
   exit 0
 fi
 git commit -m "$message"
-git pull --rebase origin "$branch"
-git push origin "HEAD:$branch"
+
+# Un autre robot peut pousser au même moment : se recaler et réessayer.
+for attempt in 1 2 3 4 5; do
+  git pull --rebase origin "$branch"
+  git push origin "HEAD:$branch" && break
+  [ "$attempt" -lt 5 ] || { echo "::error::Envoi impossible après 5 essais"; exit 1; }
+  sleep $((attempt * 3))
+done
 
 if [ "$branch" = main ]; then
   gh workflow run build-site.yml --ref main
