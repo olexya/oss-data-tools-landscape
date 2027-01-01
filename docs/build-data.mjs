@@ -239,10 +239,10 @@ function licenseFamily(license) {
   if (!license) return 'Unknown';
   const l = license.toLowerCase();
   if (/\b(agpl)\b/.test(l)) return 'Copyleft';
-  if (/\b(lgpl)\b/.test(l)) return 'Copyleft';
+  if (/\b(lgpl|epl)\b/.test(l)) return 'Copyleft';
   if (/\bgpl\b/.test(l)) return 'Copyleft';
-  if (/\b(sspl|bsl|business source|elastic|fsl|rcl|redpanda community|tsl|timescale)\b/.test(l)) return 'Source-available';
-  if (/\b(mit|apache|bsd|isc|eupl|mpl|postgresql|zlib|unlicense)\b/.test(l)) return 'Permissive';
+  if (/\b(sspl|bsl|busl|business source|elastic|fsl|rcl|redpanda community|sustainable use|tsl|timescale)\b/.test(l)) return 'Source-available';
+  if (/\b(mit|apache|bsd|isc|eupl|mpl|postgresql|matplotlib|cc-by|zlib|unlicense)\b/.test(l)) return 'Permissive';
   return 'Unknown';
 }
 

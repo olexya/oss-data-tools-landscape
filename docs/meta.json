@@ -38,10 +38,10 @@
     "Platform Management / Compliance & Security": 9
   },
   "licenseFamilies": {
-    "Source-available": 12,
-    "Permissive": 242,
-    "Unknown": 7,
-    "Copyleft": 25
+    "Source-available": 14,
+    "Permissive": 243,
+    "Copyleft": 26,
+    "Unknown": 3
   },
   "licenses": {
     "Elastic-2.0": 6,

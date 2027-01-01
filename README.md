@@ -29,6 +29,9 @@ an inventory by function, a classification by data flow, licenses, and an intera
 - [Licenses](09.licenses.md) — license families, limits and possibilities
 - [Profile guides](company/) — recommended stacks by company size
 
+**Sister project**: [OSS AI Tools Landscape](https://github.com/olexya/oss-ai-tools-landscape),
+the same approach applied to AI platforms.
+
 ## Project goals
 
 - Identify the open-source solutions available on the market to build a composable data

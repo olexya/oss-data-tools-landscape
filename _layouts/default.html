@@ -105,5 +105,20 @@
       <a href="{{ '/docs/' | relative_url }}">Interactive report</a>
     </div>
   </footer>
+  <script type="module">
+    // Dessine les blocs mermaid ; la bibliothèque n'est chargée que si la page en contient.
+    const blocks = document.querySelectorAll('pre > code.language-mermaid');
+    if (blocks.length) {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.esm.min.mjs');
+      blocks.forEach(code => {
+        const box = document.createElement('div');
+        box.className = 'mermaid';
+        box.textContent = code.textContent;
+        code.parentElement.replaceWith(box);
+      });
+      mermaid.initialize({ startOnLoad: false });
+      await mermaid.run();
+    }
+  </script>
 </body>
 </html>
