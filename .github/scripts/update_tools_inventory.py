@@ -22,13 +22,16 @@ CATALOGS = [
     "05.platform_management.md",
 ]
 
-# Règle affichée sous les tableaux : >40 contributeurs, >500 étoiles, activité récente.
+# Règle affichée sous les tableaux : >40 contributeurs, >500 étoiles, commit de moins d'un an, ni archivé ni abandonné.
 MIN_CONTRIBUTORS = 40
 MIN_STARS = 500
 RECENT_ACTIVITY = timedelta(days=365)
+# Informations vérifiées à la main : licences composées, projets déclarés abandonnés par leurs auteurs.
+VERIFIED = json.loads(Path("classification.json").read_text(encoding="utf-8"))["tools"]
+STATUS_NOTE = re.compile(r"(?: Archived by its authors\.| No longer actively maintained\.| In maintenance mode, according to its authors\.)?(?: Last updated: [\d/]+\.)?$")
 
 API = "https://api.github.com"
-BATCH_SIZE = 40
+BATCH_SIZE = 15
 WORKERS = 4
 ATTEMPTS = 4
 # Au-delà de cette part de dépôts injoignables, c'est une panne : on n'écrit rien.
@@ -39,6 +42,9 @@ REPO_FIELDS = """{
   nameWithOwner isArchived stargazerCount forkCount createdAt
   licenseInfo { spdxId }
   releases(first: 1, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { publishedAt } }
+  refs(refPrefix: "refs/tags/", first: 1, orderBy: {field: TAG_COMMIT_DATE, direction: DESC}) {
+    nodes { target { ... on Commit { committedDate } ... on Tag { target { ... on Commit { committedDate } } } } }
+  }
   defaultBranchRef { target { ... on Commit { committedDate } } }
 }"""
 
@@ -105,11 +111,47 @@ def show_date(value):
     return value.strftime("%d/%m/%Y") if value else "N/A"
 
 
-def meets_criteria(stars, contributors, last_commit, archived, now=None):
-    now = now or datetime.now(timezone.utc)
-    recent = last_commit is not None and now - last_commit <= RECENT_ACTIVITY
-    ok = stars > MIN_STARS and contributors > MIN_CONTRIBUTORS and recent and not archived
+def is_recent(last_commit):
+    return last_commit is not None and datetime.now(timezone.utc) - last_commit <= RECENT_ACTIVITY
+
+
+def status(tool):
+    return VERIFIED.get(tool, {}).get("status")
+
+
+def meets_criteria(tool, info, contributors, last_commit):
+    ok = (info["stargazerCount"] > MIN_STARS and contributors > MIN_CONTRIBUTORS
+          and is_recent(last_commit) and not info["isArchived"] and status(tool) != "unmaintained")
     return "Yes" if ok else "No"
+
+
+def last_commit_date(info):
+    return parse_date(((info["defaultBranchRef"] or {}).get("target") or {}).get("committedDate"))
+
+
+def last_release_date(info):
+    """Dernière version publiée ; à défaut, dernière étiquette de version."""
+    releases = info["releases"]["nodes"]
+    if releases and releases[0]["publishedAt"]:
+        return parse_date(releases[0]["publishedAt"])
+    tags = (info["refs"] or {}).get("nodes") or []
+    target = tags[0]["target"] if tags else {}
+    return parse_date(target.get("committedDate") or (target.get("target") or {}).get("committedDate"))
+
+
+def update_note(tool, description, info):
+    """Tient à jour la mention finale d'une description : archivé, non maintenu, ou inactif depuis un an."""
+    last_commit = last_commit_date(info)
+    note = ""
+    if info["isArchived"]:
+        note = " Archived by its authors."
+    elif status(tool) == "unmaintained":
+        note = " No longer actively maintained."
+    elif status(tool) == "maintenance":
+        note = " In maintenance mode, according to its authors."
+    if last_commit and (info["isArchived"] or status(tool) == "unmaintained" or not is_recent(last_commit)):
+        note += f" Last updated: {show_date(last_commit)}."
+    return STATUS_NOTE.sub("", description, count=1) + note
 
 
 def split_row(line):
@@ -136,26 +178,28 @@ def iter_rows(lines):
 
 
 def update_row(row, info, contributors):
-    last_commit = parse_date(((info["defaultBranchRef"] or {}).get("target") or {}).get("committedDate"))
-    releases = info["releases"]["nodes"]
+    last_commit = last_commit_date(info)
+    release = last_release_date(info)
     row["Creation Date"] = show_date(parse_date(info["createdAt"]))
     row["Stars"] = str(info["stargazerCount"])
     row["Forks"] = str(info["forkCount"])
-    row["Last Release"] = show_date(parse_date(releases[0]["publishedAt"]) if releases else None)
+    row["Last Release"] = show_date(release) if release else "No release"
     row["Latest Commit"] = show_date(last_commit)
     row["Link"] = f"https://github.com/{info['nameWithOwner']}"
-    # Une licence que GitHub ne sait pas classer garde la valeur saisie à la main.
     license_id = (info["licenseInfo"] or {}).get("spdxId")
-    if license_id and license_id != "NOASSERTION":
+    verified = VERIFIED.get(row["Tool"], {})
+    if "license" in verified:
+        row["License"] = verified["license"]
+        if license_id != verified["github_license"]:
+            print(f"::warning::Licence à revérifier : {row['Tool']} ({verified['github_license']} -> {license_id})")
+    elif license_id and license_id != "NOASSERTION":
         row["License"] = license_id
     # Comptage en échec : garder le nombre et le critère connus.
     if contributors:
         row["Contributors"] = str(contributors)
         for column in row:
             if column.startswith("Meets Criteria"):
-                row[column] = meets_criteria(
-                    info["stargazerCount"], contributors, last_commit, info["isArchived"]
-                )
+                row[column] = meets_criteria(row["Tool"], info, contributors, last_commit)
 
 
 def main():
@@ -190,6 +234,11 @@ def main():
             print(f"::notice::Dépôt déplacé : {'/'.join(repo)} -> {info['nameWithOwner']}")
         update_row(row, info, counts[repo])
         files[path][index] = "| " + " | ".join(row.values()) + " |"
+        label = f"**{row['Tool']}**: "
+        for number, line in enumerate(files[path]):
+            if re.match(r"\d+\. ", line) and label in line:
+                start, description = line.split(label, 1)
+                files[path][number] = start + label + update_note(row["Tool"], description, info)
 
     for path, lines in files.items():
         Path(path).write_text("\n".join(lines), encoding="utf-8")

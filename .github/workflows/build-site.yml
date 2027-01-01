@@ -5,6 +5,7 @@ on:
     branches: [main, master]
     paths:
       - '**.md'
+      - 'classification.json'
       - 'docs/**'
       - 'img/**'
       - '_config.yml'
@@ -30,6 +31,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      # Aucune publication si une information manque ou si une page n'est pas à jour.
+      - name: Check completeness
+        run: python3 .github/scripts/build_pages.py --check
 
       - name: Setup Node
         uses: actions/setup-node@v7

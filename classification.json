@@ -1,0 +1,1539 @@
+{
+ "modes": {
+  "stream": "Streaming",
+  "micro": "Micro-Batching",
+  "batch": "Batching",
+  "live": "Live Display"
+ },
+ "tools": {
+  "Ackee": {
+   "modes": []
+  },
+  "Activepieces": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://www.activepieces.com/docs/flows/building-flows (Schedule, Webhook and Event triggers); https://www.activepieces.com/pieces/schedule (\"every X minutes\")",
+   "license": "MIT (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "Airbyte": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://docs.airbyte.com/platform/using-airbyte/core-concepts/sync-schedules",
+   "license": "Elastic-2.0",
+   "github_license": "NOASSERTION"
+  },
+  "Airflow": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/event-scheduling.html (event-driven scheduling); https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html (\"every 5 minutes\"); https://airflow.apache.org/docs/apache-airflow/stable/index.html (\"orchestrating batch workflows\")"
+  },
+  "Amnesia": {
+   "modes": [],
+   "license": "BSD-3-Clause",
+   "github_license": "NOASSERTION"
+  },
+  "AmphiETL": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/amphi-ai/amphi-etl",
+   "license": "Elastic-2.0",
+   "github_license": "NOASSERTION"
+  },
+  "Amundsen": {
+   "modes": []
+  },
+  "AntV G2": {
+   "modes": []
+  },
+  "Apache Amoro": {
+   "modes": []
+  },
+  "Apache Arrow": {
+   "modes": []
+  },
+  "Apache Atlas": {
+   "modes": []
+  },
+  "Apache Beam": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "README: \"unified model for defining both batch and streaming data-parallel processing pipelines\""
+  },
+  "Apache Calcite": {
+   "modes": []
+  },
+  "Apache Camel": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://camel.apache.org/components/latest/eips/eventDrivenConsumer-eip.html ; https://camel.apache.org/components/latest/spring-batch-component.html"
+  },
+  "Apache Cloudberry": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/apache/cloudberry"
+  },
+  "Apache DataFusion": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://datafusion.apache.org/user-guide/introduction.html"
+  },
+  "Apache DolphinScheduler": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/apache/dolphinscheduler/blob/dev/docs/docs/en/guide/project/workflow-definition.md (\"the system automatically schedules to run the workflow on time\")"
+  },
+  "Apache Drill": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://drill.apache.org/ (interactive SQL queries over stored data)"
+  },
+  "Apache ECharts": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://echarts.apache.org/handbook/en/how-to/data/dynamic-data/"
+  },
+  "Apache Egeria": {
+   "modes": []
+  },
+  "Apache Flink": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "README: \"A streaming-first runtime that supports both batch processing and data streaming programs\""
+  },
+  "Apache Flink CDC": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://github.com/apache/flink-cdc README: \"distributed data integration tool for real-time data and batch data\""
+  },
+  "Apache Fluss": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://fluss.apache.org/docs/engine-flink/reads/ (\"Fluss supports streaming and batch read\")"
+  },
+  "Apache Gobblin": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://github.com/apache/gobblin README: \"Supports stream and batch execution modes\""
+  },
+  "Apache Gravitino": {
+   "modes": []
+  },
+  "Apache Hive": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://cwiki.apache.org/confluence/display/Hive/Streaming+Data+Ingest+V2 ; README: ETL, reporting, and data analysis"
+  },
+  "Apache Hop": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://hop.apache.org/manual/latest/pipeline/transforms/kafkaconsumer.html : \"executes according to message batch size or duration, letting you process a continuous stream\"; batch and streaming through Apache Beam"
+  },
+  "Apache Impala": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://impala.apache.org/overview.html : \"batch-oriented or real-time queries\""
+  },
+  "Apache IoTDB": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://iotdb.apache.org/UserGuide/latest/User-Manual/Streaming_apache.html"
+  },
+  "Apache Kafka": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://kafka.apache.org/41/streams/core-concepts/ (\"one-record-at-a-time processing\")"
+  },
+  "Apache Kudu": {
+   "modes": []
+  },
+  "Apache Kylin": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "README: \"support Apache Kafka as streaming data source of model building ... streaming-batch hybrid analysis\""
+  },
+  "Apache Kyuubi": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://kyuubi.readthedocs.io/en/master/ : \"enables easy submission of self-contained applications for batch processing, such as Spark jobs\""
+  },
+  "Apache NiFi": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://nifi.apache.org/ ; https://nifi.apache.org/nifi-docs/user-guide.html (\"CRON driven\" scheduling)"
+  },
+  "Apache Ozone": {
+   "modes": []
+  },
+  "Apache Pekko": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://pekko.apache.org/docs/pekko/current/stream/stream-introduction.html"
+  },
+  "Apache Pulsar": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://pulsar.apache.org/docs/functions-overview/ (\"distributed messaging and streaming platform\")"
+  },
+  "Apache Ranger": {
+   "modes": []
+  },
+  "Apache RocketMQ": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://rocketmq.apache.org/docs/ (\"Event Streaming: Continuous event processing\")"
+  },
+  "Apache Samza": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://samza.apache.org/ : \"run the same code to process both batch and streaming data\""
+  },
+  "Apache SeaTunnel": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://seatunnel.apache.org/docs/introduction/about (\"Handle both batch and streaming workloads\")"
+  },
+  "Apache Sedona": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://sedona.apache.org/latest/ : \"Real-time spatial analytics using Apache Flink\""
+  },
+  "Apache Spark": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://spark.apache.org/docs/latest/streaming/index.html : \"processed using a micro-batch processing engine\"; an experimental Continuous Processing mode is also documented"
+  },
+  "Apache Storm": {
+   "modes": [
+    "stream",
+    "micro"
+   ],
+   "source": "https://storm.apache.org/releases/current/Trident-tutorial.html : \"Trident processes the stream as small batches of tuples\""
+  },
+  "Apache StreamPipes": {
+   "modes": [
+    "stream"
+   ],
+   "source": "README: \"process real-time data streams\""
+  },
+  "Apache XTable": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://xtable.apache.org/docs/how-to ; https://xtable.apache.org/docs/features-and-limitations (sync runs in \"incremental\" and \"full\" modes)"
+  },
+  "Apache Zeppelin": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://zeppelin.apache.org/docs/latest/interpreter/flink.html"
+  },
+  "ApexCharts": {
+   "modes": [
+    "live"
+   ],
+   "source": "README: \"Real-time streaming: rolling-window updates scroll at constant velocity\"",
+   "license": "ApexCharts Community License",
+   "github_license": "NOASSERTION"
+  },
+  "Appsmith": {
+   "modes": []
+  },
+  "Argo Workflows": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://argo-workflows.readthedocs.io/en/latest/events/ (events submit workflows); https://argo-workflows.readthedocs.io/en/latest/cron-workflows/ (\"a CronWorkflow that runs every minute\")"
+  },
+  "Arroyo": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://doc.arroyo.dev/introduction"
+  },
+  "ARX": {
+   "modes": []
+  },
+  "Astronomer Cosmos": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://astronomer.github.io/astronomer-cosmos/ (\"schedule and orchestrate them with Airflow\")"
+  },
+  "AutoMQ": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://docs.automq.com/automq/what-is-automq/overview"
+  },
+  "Avro": {
+   "modes": []
+  },
+  "Bento": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://github.com/warpstreamlabs/bento README: \"Bento is a high performance and resilient stream processor\"",
+   "license": "MIT",
+   "github_license": "NOASSERTION"
+  },
+  "Big Functions": {
+   "modes": []
+  },
+  "Bokeh": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://docs.bokeh.org/en/latest/docs/user_guide/basic/data.html"
+  },
+  "Budibase": {
+   "modes": [],
+   "license": "GPL-3.0 (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "Bytewax": {
+   "modes": [
+    "stream"
+   ],
+   "source": "README: \"stateful event and stream processing\""
+  },
+  "Canal": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://github.com/alibaba/canal README: \"基于 MySQL 数据库增量日志解析，提供增量数据订阅和消费\" (incremental subscription from the MySQL binlog)"
+  },
+  "Ceph": {
+   "modes": [],
+   "license": "LGPL-2.1 OR LGPL-3.0",
+   "github_license": "NOASSERTION"
+  },
+  "Cerbos": {
+   "modes": []
+  },
+  "Chart.js": {
+   "modes": []
+  },
+  "Chartbrew": {
+   "modes": [],
+   "license": "FSL-1.1-MIT",
+   "github_license": "NOASSERTION"
+  },
+  "chDB": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/chdb-io/chdb"
+  },
+  "Chroma": {
+   "modes": []
+  },
+  "CKAN": {
+   "modes": [],
+   "license": "AGPL-3.0",
+   "github_license": "NOASSERTION"
+  },
+  "ClickHouse": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://clickhouse.com/docs/engines/table-engines/integrations/kafka : \"Process streams as they become available\""
+  },
+  "Cloud Carbon Footprint": {
+   "modes": []
+  },
+  "CloudQuery": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://docs.cloudquery.io/docs/core-concepts/syncs"
+  },
+  "CodeCarbon": {
+   "modes": []
+  },
+  "CrateDB": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://cratedb.com/docs/crate/reference/en/latest/ : \"store and analyze massive amounts of data in real-time\""
+  },
+  "Cube": {
+   "modes": []
+  },
+  "cuDF (RAPIDS)": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/NVIDIA/cudf"
+  },
+  "D3.js": {
+   "modes": []
+  },
+  "Daft": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://docs.daft.ai/en/stable/ : \"all optimized for batch processing\""
+  },
+  "Dagster": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://docs.dagster.io/guides/automate/sensors (\"take action in response to events\", evaluated \"at least every 30 seconds\"); https://docs.dagster.io/guides/automate/schedules"
+  },
+  "Dask": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://docs.dask.org/en/stable/"
+  },
+  "Data Contract CLI": {
+   "modes": []
+  },
+  "Databend": {
+   "modes": [
+    "micro",
+    "batch"
+   ],
+   "source": "https://github.com/databendlabs/databend-docs/blob/main/docs/en/guides/42-pipelines/02-tasks.md (scheduled incremental tasks); README: \"Bulk ingestion (Stage + COPY INTO)\"",
+   "license": "Apache-2.0 (open core)",
+   "github_license": "Apache-2.0"
+  },
+  "Databus": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://github.com/linkedin/databus/wiki (\"Databus is a low latency change capture system\")"
+  },
+  "DataEase": {
+   "modes": [],
+   "license": "GPL-3.0 with additional conditions",
+   "github_license": "NOASSERTION"
+  },
+  "DataHub": {
+   "modes": []
+  },
+  "Datasette": {
+   "modes": []
+  },
+  "DataX": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/alibaba/DataX README: \"离线数据同步工具/平台\" (offline data synchronization tool)",
+   "license": "Apache-2.0",
+   "github_license": "NOASSERTION"
+  },
+  "dbt Core": {
+   "modes": [
+    "micro",
+    "batch"
+   ],
+   "source": "https://docs.getdbt.com/docs/build/incremental-microbatch ; README (models built as tables and views)"
+  },
+  "Debezium": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://github.com/debezium/debezium README: \"low latency data streaming platform for change data capture\""
+  },
+  "deck.gl": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://deck.gl/docs/whats-new (\"Layers now have built-in streaming support\")"
+  },
+  "Deequ": {
+   "modes": []
+  },
+  "Delta Lake": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://docs.delta.io/ (\"unifies streaming and batch data processing\") ; https://docs.delta.io/delta-streaming/ (micro-batch controls)"
+  },
+  "dlt (data load tool)": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://dlthub.com/docs/walkthroughs/deploy-a-pipeline/deploy-with-github-actions (scheduled pipeline runs)"
+  },
+  "Doris": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://doris.apache.org/docs/data-operate/import/load-manual"
+  },
+  "Druid": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://druid.apache.org/docs/latest/ingestion/ : \"can respond to queries in real-time with arriving data\""
+  },
+  "DuckDB": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://duckdb.org/why_duckdb"
+  },
+  "DuckLake": {
+   "modes": []
+  },
+  "Duckle": {
+   "modes": [
+    "micro",
+    "batch"
+   ],
+   "source": "README, continuous mode: \"Each pass is one micro-batch\"; scheduled pipelines",
+   "license": "MIT OR Apache-2.0",
+   "github_license": "Apache-2.0"
+  },
+  "Eclipse Mosquitto": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://mosquitto.org/ (publish/subscribe message broker)",
+   "license": "EPL-2.0 OR BSD-3-Clause",
+   "github_license": "NOASSERTION"
+  },
+  "Elementary": {
+   "modes": []
+  },
+  "Embulk": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/embulk/embulk README: \"Embulk is a parallel bulk data loader\""
+  },
+  "EMQX": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://github.com/emqx/emqx README: \"process and route messages in real time\"",
+   "license": "BUSL-1.1",
+   "github_license": "NOASSERTION"
+  },
+  "Evidence": {
+   "modes": []
+  },
+  "Evidently": {
+   "modes": []
+  },
+  "Faker": {
+   "modes": []
+  },
+  "Faust-streaming": {
+   "modes": [
+    "stream"
+   ],
+   "source": "README: \"Python Stream Processing Fork\"",
+   "license": "BSD-3-Clause",
+   "github_license": "NOASSERTION"
+  },
+  "Feldera": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://docs.feldera.com/ : \"various forms of incremental and periodic analytical jobs over batch data\"",
+   "license": "MIT",
+   "github_license": "NOASSERTION"
+  },
+  "fg-data-profiling": {
+   "modes": []
+  },
+  "Fluent Bit": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://docs.fluentbit.io/manual/stream-processing/overview"
+  },
+  "Fluentd": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://docs.fluentd.org/quickstart/life-of-a-fluentd-event"
+  },
+  "Flyte": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://www.union.ai/docs/v2/flyte/user-guide/project-patterns/software-development-lifecycle/event-driven-automation/ (webhook receiver launches a run); https://www.union.ai/docs/v2/flyte/user-guide/task-configuration/triggers/ (FixedRate \"Every N minutes\", Cron)"
+  },
+  "Fugue": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/fugue-project/fugue"
+  },
+  "Garage": {
+   "modes": []
+  },
+  "ggplot2": {
+   "modes": [],
+   "license": "MIT",
+   "github_license": "NOASSERTION"
+  },
+  "GoatCounter": {
+   "modes": [],
+   "license": "EUPL-1.2 (modified)",
+   "github_license": "NOASSERTION"
+  },
+  "Gradio": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://www.gradio.app/guides/creating-a-realtime-dashboard-from-google-sheets"
+  },
+  "Grafana": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://grafana.com/docs/grafana/latest/setup-grafana/set-up-grafana-live/"
+  },
+  "Grafana Alloy": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://grafana.com/docs/alloy/latest/introduction/"
+  },
+  "Grafana Loki": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://grafana.com/docs/loki/latest/reference/loki-http-api/ (\"streams log messages based on a query to the client\")"
+  },
+  "GraphQL": {
+   "modes": [],
+   "license": "MIT (code), OWFa-1.0 (specification)",
+   "github_license": "NOASSERTION"
+  },
+  "Graylog": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://go2docs.graylog.org/current/what_is_graylog/what_is_graylog.htm (\"Route, tag, and filter logs in real-time\")",
+   "license": "SSPL-1.0",
+   "github_license": "NOASSERTION"
+  },
+  "Great Expectations": {
+   "modes": []
+  },
+  "Great Tables": {
+   "modes": []
+  },
+  "Green Analysis Tools": {
+   "modes": []
+  },
+  "GreptimeDB": {
+   "modes": [
+    "micro",
+    "batch"
+   ],
+   "source": "https://docs.greptime.com/user-guide/flow-computation/overview/ : \"Flow uses batching mode for aggregation and TQL workloads\" (streaming mode deprecated)",
+   "license": "Apache-2.0 (open core)",
+   "github_license": "Apache-2.0"
+  },
+  "GrowthBook": {
+   "modes": [],
+   "license": "MIT (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "H2O Wave": {
+   "modes": [
+    "live"
+   ],
+   "source": "README: \"letting you build and deploy realtime analytics\""
+  },
+  "Hamilton": {
+   "modes": []
+  },
+  "Hive Metastore": {
+   "modes": []
+  },
+  "HoloViz": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://holoviews.org/user_guide/Streaming_Data.html"
+  },
+  "Hudi": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://hudi.apache.org/docs/writing_data ; https://hudi.apache.org/docs/hoodie_streaming_ingestion (continuous mode runs fetch, transform, and write in a loop, batch by batch)"
+  },
+  "Huginn": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://github.com/huginn/huginn (webhooks, MQTT, event streams, digests at specific times); https://github.com/huginn/huginn/blob/master/app/models/agent.rb (every_1m schedule, propagate_immediately)"
+  },
+  "Hydra": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/hydradatabase/columnar",
+   "license": "AGPL-3.0 AND Apache-2.0",
+   "github_license": "Apache-2.0"
+  },
+  "Ibis Project": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://ibis-project.org/why : \"As of Ibis 8.0, the first stream processing backends have been added\""
+  },
+  "Iceberg": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://iceberg.apache.org/docs/latest/flink/ (\"Support both streaming and batch mode\") ; https://iceberg.apache.org/docs/latest/spark-structured-streaming/ (micro-batch controls)"
+  },
+  "Infino": {
+   "modes": []
+  },
+  "InfluxDB": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "README: \"require real-time ingest and fast query response times\"",
+   "license": "MIT OR Apache-2.0",
+   "github_license": "Apache-2.0"
+  },
+  "JuiceFS": {
+   "modes": []
+  },
+  "JupyterLab": {
+   "modes": []
+  },
+  "Kedro": {
+   "modes": [],
+   "license": "Apache-2.0",
+   "github_license": "NOASSERTION"
+  },
+  "Kepler": {
+   "modes": []
+  },
+  "kepler.gl": {
+   "modes": []
+  },
+  "Kestra": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://kestra.io/docs/workflow-components/triggers/realtime-trigger (\"start a flow the moment one arrives\"); https://kestra.io/docs/workflow-components/triggers/schedule-trigger (cron \"*/1 * * * *\")"
+  },
+  "Kibana": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://www.elastic.co/docs/explore-analyze/query-filter/filtering",
+   "license": "AGPL-3.0 OR SSPL-1.0 OR Elastic-2.0",
+   "github_license": "NOASSERTION"
+  },
+  "KNIME": {
+   "modes": [],
+   "license": "GPL-3.0",
+   "github_license": "NOASSERTION"
+  },
+  "lakeFS": {
+   "modes": [],
+   "license": "BUSL-1.1",
+   "github_license": "NOASSERTION"
+  },
+  "Lakekeeper": {
+   "modes": []
+  },
+  "Lance": {
+   "modes": []
+  },
+  "LanceDB": {
+   "modes": []
+  },
+  "Lightdash": {
+   "modes": [],
+   "license": "MIT (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "Logstash": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://www.elastic.co/guide/en/logstash/current/introduction.html (\"real-time pipelining capabilities\") ; https://www.elastic.co/guide/en/logstash/current/plugins-inputs-jdbc.html (scheduled ingestion)",
+   "license": "Apache-2.0 (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "Lonboard": {
+   "modes": []
+  },
+  "Luigi": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://luigi.readthedocs.io/en/stable/design_and_limitations.html (\"less useful for near real-time pipelines or continuously running processes\")"
+  },
+  "Magda": {
+   "modes": []
+  },
+  "Mage.ai": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://github.com/mage-ai/mage-ai/blob/master/docs/guides/streaming/introduction.mdx (\"process data in real-time as it arrives\"); https://docs.mage.ai/orchestration/triggers/schedule-pipelines (\"Every minute\")"
+  },
+  "Malloy": {
+   "modes": [],
+   "license": "MIT",
+   "github_license": "NOASSERTION"
+  },
+  "Marimo": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://docs.marimo.io/api/inputs/refresh/"
+  },
+  "Marquez": {
+   "modes": []
+  },
+  "Materialize": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://materialize.com/docs/ : \"It updates results as data is written, instead of recomputing them on every read\"",
+   "license": "BUSL-1.1",
+   "github_license": "NOASSERTION"
+  },
+  "Matomo": {
+   "modes": [
+    "live"
+   ],
+   "source": "README: \"access your analytics reports in real-time\""
+  },
+  "Matplotlib": {
+   "modes": [],
+   "license": "Matplotlib License",
+   "github_license": null
+  },
+  "Maxwell": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://github.com/zendesk/maxwell README: \"reads MySQL binlogs and writes data changes as JSON to Kafka, Kinesis, and other streaming platforms\"",
+   "license": "Apache-2.0",
+   "github_license": "NOASSERTION"
+  },
+  "Meltano": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://docs.meltano.com/guide/orchestration"
+  },
+  "Metabase": {
+   "modes": [],
+   "license": "AGPL-3.0 (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "Metaflow": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://docs.metaflow.org/production/event-triggering/external-events (\"start automatically when an event occurs in an external system\"); https://docs.metaflow.org/production/scheduling-metaflow-flows/scheduling-with-argo-workflows"
+  },
+  "MetricFlow": {
+   "modes": []
+  },
+  "Milvus": {
+   "modes": []
+  },
+  "MinIO": {
+   "modes": []
+  },
+  "MLflow": {
+   "modes": []
+  },
+  "Modin": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/modin-project/modin"
+  },
+  "n8n": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/ (\"every 30 seconds\"); https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
+   "license": "Sustainable Use License (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "nao": {
+   "modes": [],
+   "license": "Apache-2.0 (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "NATS": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://docs.nats.io/nats-concepts/core-nats (publish-subscribe delivery)"
+  },
+  "Nessie": {
+   "modes": []
+  },
+  "NiceGUI": {
+   "modes": [
+    "live"
+   ],
+   "source": "README: \"built-in timer to refresh data in intervals (even every 10 ms)\""
+  },
+  "Nivo": {
+   "modes": []
+  },
+  "Node-RED": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://github.com/node-red/node-red (\"Low-code programming for event-driven applications\"); https://nodered.org/docs/user-guide/nodes (Inject node: regular intervals or specific times)"
+  },
+  "Numaflow": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://github.com/numaproj/numaflow README: \"serverless platform for stream processing or real-time data processing\""
+  },
+  "Observable Framework": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://github.com/observablehq/framework/blob/main/docs/reactivity.md (\"use a generator to stream live data\")"
+  },
+  "Observable Runtime": {
+   "modes": []
+  },
+  "OLake Go": {
+   "modes": [
+    "micro",
+    "batch"
+   ],
+   "source": "https://olake.io/docs/getting-started/creating-first-pipeline/ (job schedule, default frequency \"Every Minute\")"
+  },
+  "OPA": {
+   "modes": []
+  },
+  "Open Web Analytics": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://github.com/Open-Web-Analytics/Open-Web-Analytics/wiki/Realtime"
+  },
+  "OpenFGA": {
+   "modes": []
+  },
+  "OpenLineage": {
+   "modes": []
+  },
+  "OpenMetadata": {
+   "modes": []
+  },
+  "OpenReplay": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://docs.openreplay.com/en/plugins/assist/",
+   "license": "AGPL-3.0 (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "OpenTelemetry Collector": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://opentelemetry.io/docs/collector/architecture/ (\"Receivers typically listen on a network port and receive telemetry data\")"
+  },
+  "Orange": {
+   "modes": [],
+   "license": "GPL-3.0",
+   "github_license": "NOASSERTION"
+  },
+  "ORC": {
+   "modes": []
+  },
+  "Paimon": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://github.com/apache/paimon README: \"Apache Paimon is a lake format for streaming and batch workloads with Flink and Spark\""
+  },
+  "Pandas": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/pandas-dev/pandas"
+  },
+  "Pandera": {
+   "modes": []
+  },
+  "Panel": {
+   "modes": [
+    "live"
+   ],
+   "source": "README: \"Live data and streaming\""
+  },
+  "Parquet": {
+   "modes": []
+  },
+  "Pathway": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "README: \"handling both batch and streaming data effectively\"",
+   "license": "BUSL-1.1",
+   "github_license": "NOASSERTION"
+  },
+  "PeerDB": {
+   "modes": [
+    "stream",
+    "micro"
+   ],
+   "source": "https://github.com/PeerDB-io/peerdb README: \"streaming data in real-time across stores\" ; https://docs.peerdb.io/mirror/cdc-pg-pg (sync interval, default 60 seconds)"
+  },
+  "Permify": {
+   "modes": []
+  },
+  "Perspective": {
+   "modes": [
+    "live"
+   ],
+   "source": "README: \"for large, real-time and streaming datasets\""
+  },
+  "pg_duckdb": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/duckdb/pg_duckdb"
+  },
+  "pgvector": {
+   "modes": [],
+   "license": "PostgreSQL",
+   "github_license": "NOASSERTION"
+  },
+  "Pinot": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "README: \"Ingest from Apache Kafka, Apache Pulsar, and AWS Kinesis in real time. Batch ingest from Hadoop, Spark, AWS S3\""
+  },
+  "Plausible": {
+   "modes": [
+    "live"
+   ],
+   "source": "README: \"Real-time insights: Monitor live traffic\"",
+   "license": "AGPL-3.0 (open core)",
+   "github_license": "AGPL-3.0"
+  },
+  "Plotly": {
+   "modes": []
+  },
+  "Plotly Dash": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://dash.plotly.com/live-updates"
+  },
+  "Plotnine": {
+   "modes": []
+  },
+  "Polaris": {
+   "modes": []
+  },
+  "Polars": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://docs.pola.rs/"
+  },
+  "PostgreSQL": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://www.postgresql.org/ (queries over stored data)",
+   "license": "PostgreSQL",
+   "github_license": "NOASSERTION"
+  },
+  "PostHog": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://posthog.com/docs/activity",
+   "license": "MIT (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "Prefect": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://docs.prefect.io/v3/concepts/event-triggers; https://docs.prefect.io/v3/concepts/schedules (\"every 10 minutes\", intervals in seconds)"
+  },
+  "Presidio": {
+   "modes": []
+  },
+  "Presto": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/prestodb/presto/blob/master/presto-docs/src/main/sphinx/overview/use-cases.rst : \"designed to handle data warehousing and analytics\""
+  },
+  "Prometheus": {
+   "modes": [
+    "micro",
+    "batch"
+   ],
+   "source": "https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/ : rules \"evaluated at regular intervals\"; PromQL queries over stored samples"
+  },
+  "Py Shiny": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://shiny.posit.co/py/api/core/reactive.poll.html"
+  },
+  "PyGWalker": {
+   "modes": []
+  },
+  "Qdrant": {
+   "modes": []
+  },
+  "Quack on Demand": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://docs.starlake.ai/qod"
+  },
+  "Quarto": {
+   "modes": [],
+   "license": "MIT",
+   "github_license": "NOASSERTION"
+  },
+  "Querybook": {
+   "modes": []
+  },
+  "QuestDB": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "README: \"One SQL engine spans ingestion, stream processing, and tiered storage\""
+  },
+  "Quix Streams": {
+   "modes": [
+    "stream"
+   ],
+   "source": "README: \"real-time Python data engineering ... on Apache Kafka data streams\""
+  },
+  "RabbitMQ": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://www.rabbitmq.com/docs/streams ; https://www.rabbitmq.com/ (\"messaging and streaming broker\")",
+   "license": "MPL-2.0",
+   "github_license": "NOASSERTION"
+  },
+  "RAWGraphs": {
+   "modes": []
+  },
+  "Ray": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://docs.ray.io/en/latest/data/data.html : \"batch inference, data preprocessing, and data loading for ML training\""
+  },
+  "Recharts": {
+   "modes": []
+  },
+  "Redash": {
+   "modes": []
+  },
+  "Redpanda": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://github.com/redpanda-data/community : \"event-driven streaming data platform\"",
+   "license": "Redpanda Community Edition License",
+   "github_license": null
+  },
+  "Reflex": {
+   "modes": []
+  },
+  "Rill": {
+   "modes": []
+  },
+  "RisingWave": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "README: \"continuously ingests data from databases, event streams, and webhooks\"; \"batch ingestion from S3, data warehouses\""
+  },
+  "rsyslog": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://github.com/rsyslog/rsyslog README: \"rocket-fast system for log processing pipelines\"",
+   "license": "GPL-3.0, LGPL-3.0 and Apache-2.0 by component",
+   "github_license": "LGPL-3.0"
+  },
+  "RudderStack": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://www.rudderstack.com/docs/sources/event-streams/ ; https://www.rudderstack.com/docs/destinations/warehouse-destinations/faq/ (scheduled warehouse syncs)",
+   "license": "Elastic-2.0",
+   "github_license": "NOASSERTION"
+  },
+  "RustFS": {
+   "modes": []
+  },
+  "Rybbit": {
+   "modes": [
+    "live"
+   ],
+   "source": "README: \"Real time dashboard\""
+  },
+  "Sail": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/lakehq/sail/blob/main/docs/guide/dataframe/features.md (Structured Streaming listed as under construction)"
+  },
+  "Scaphandre": {
+   "modes": []
+  },
+  "SCI": {
+   "modes": [],
+   "license": "MIT",
+   "github_license": "NOASSERTION"
+  },
+  "SDV": {
+   "modes": [],
+   "license": "BUSL-1.1",
+   "github_license": "NOASSERTION"
+  },
+  "Seaborn": {
+   "modes": []
+  },
+  "SeaweedFS": {
+   "modes": []
+  },
+  "Sequin": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://github.com/sequinstream/sequin README: \"stream new changes in real-time\""
+  },
+  "Shiny (R)": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://shiny.posit.co/r/reference/shiny/latest/reactivepoll.html",
+   "license": "MIT",
+   "github_license": "NOASSERTION"
+  },
+  "Singer": {
+   "modes": []
+  },
+  "Snowplow": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://docs.snowplow.io/docs/fundamentals/architecture-overview/ ; https://docs.snowplow.io/docs/api-reference/loaders-storage-targets/snowplow-rdb-loader/ (\"Batching\", \"Micro-batching\")",
+   "license": "Snowplow Limited Use License",
+   "github_license": "Apache-2.0"
+  },
+  "Soda Core": {
+   "modes": [],
+   "license": "Elastic-2.0",
+   "github_license": "NOASSERTION"
+  },
+  "Solara": {
+   "modes": []
+  },
+  "Spline": {
+   "modes": []
+  },
+  "SQLFluff": {
+   "modes": []
+  },
+  "SQLMesh": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://sqlmesh.readthedocs.io/en/stable/concepts/models/overview/ (cron schedule per model)"
+  },
+  "Starlake (Starflow)": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://docs.starlake.ai/starflow/capabilities/ingestion-kafka (batch mode; streaming triggers \"Micro-batch at a fixed interval\" and \"Continuous\")"
+  },
+  "StarRocks": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://github.com/StarRocks/starrocks/blob/main/docs/en/loading/kafka/RoutineLoad.md : \"continuously stream data from Apache Kafka topics\""
+  },
+  "Streamlit": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://docs.streamlit.io/develop/tutorials/execution-flow/start-and-stop-fragment-auto-reruns"
+  },
+  "Superset": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://superset.apache.org/user-docs/using-superset/creating-your-first-dashboard/"
+  },
+  "syslog-ng": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://syslog-ng.github.io/admin-guide/020_The_concepts_of_syslog-ng/001_Logging_with_syslog-ng",
+   "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+   "github_license": "NOASSERTION"
+  },
+  "Taipy": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://docs.taipy.io/en/latest/tutorials/articles/multithreading/"
+  },
+  "Talaxie": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://talaxie.deilink.fr/ (studio for building ETL jobs)"
+  },
+  "TDengine": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "README: \"built-in caching, stream processing, data subscription\""
+  },
+  "Telegraf": {
+   "modes": [
+    "micro"
+   ],
+   "source": "https://github.com/influxdata/telegraf/blob/master/docs/CONFIGURATION.md (interval-based collection; metrics sent \"in batches of at most metric_batch_size\")"
+  },
+  "Temporal": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://docs.temporal.io/sending-messages (Signal-With-Start starts or signals a running workflow); https://docs.temporal.io/schedule (\"starting a Workflow Execution at specific times\")"
+  },
+  "Timeplus Proton": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://docs.timeplus.com/ : \"process both streaming and historical data\""
+  },
+  "TimescaleDB": {
+   "modes": [
+    "micro",
+    "batch"
+   ],
+   "source": "https://docs.tigerdata.com/use-timescale/latest/continuous-aggregates/refresh-policies/ : \"You can run refreshes on a schedule\"; README: aggregates \"incrementally refresh a query in the background\"",
+   "license": "Apache-2.0 (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "ToolJet": {
+   "modes": []
+  },
+  "Trino": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://trino.io/docs/current/overview/use-cases.html : \"designed to handle data warehousing and analytics\""
+  },
+  "Umami": {
+   "modes": [
+    "live"
+   ],
+   "source": "https://umami.is/docs (\"real-time activity\")"
+  },
+  "Unity Catalog (OSS)": {
+   "modes": []
+  },
+  "Vaex": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://github.com/vaexio/vaex"
+  },
+  "Vector": {
+   "modes": [
+    "stream"
+   ],
+   "source": "https://vector.dev/docs/introduction/concepts/ (\"The socket sink, for example, streams individual events\")"
+  },
+  "Vega/Altair": {
+   "modes": []
+  },
+  "Velox": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "README: \"different analytical workloads, including batch, interactive, stream processing, and AI/ML\""
+  },
+  "VictoriaMetrics": {
+   "modes": [
+    "stream",
+    "batch"
+   ],
+   "source": "https://docs.victoriametrics.com/victoriametrics/stream-aggregation/ : \"can aggregate incoming samples in streaming mode\""
+  },
+  "visx": {
+   "modes": []
+  },
+  "Vizro": {
+   "modes": []
+  },
+  "Voila": {
+   "modes": [],
+   "license": "BSD-3-Clause",
+   "github_license": "NOASSERTION"
+  },
+  "Vortex": {
+   "modes": []
+  },
+  "Weaviate": {
+   "modes": [],
+   "license": "BSD-3-Clause (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "Windmill": {
+   "modes": [
+    "stream",
+    "micro",
+    "batch"
+   ],
+   "source": "https://github.com/windmill-labs/windmill (triggered by webhooks, Kafka, WebSockets); https://www.windmill.dev/docs/core_concepts/scheduling (cron with a seconds field)",
+   "license": "AGPL-3.0 (open core)",
+   "github_license": "NOASSERTION"
+  },
+  "WrenAI": {
+   "modes": [],
+   "license": "Apache-2.0",
+   "github_license": "NOASSERTION"
+  },
+  "Xarray": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://xarray.dev"
+  },
+  "ZenML": {
+   "modes": [
+    "batch"
+   ],
+   "source": "https://docs.zenml.io/concepts/steps_and_pipelines/scheduling (cron and interval schedules; event triggers are documented for ZenML Pro only)"
+  },
+  "Zvec": {
+   "modes": []
+  }
+ }
+}

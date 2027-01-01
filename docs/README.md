@@ -25,9 +25,9 @@ directly in a browser — and is also published with GitHub Pages.
 
 | Family | Matched licenses |
 |---|---|
-| **Permissive** | MIT, Apache-2.0, BSD, ISC, EUPL, MPL, PostgreSQL (+ zlib, Unlicense) |
-| **Copyleft** | GPL, LGPL, AGPL |
-| **Source-available** | SSPL, BSL / Business Source, Elastic, FSL, RCL, TSL / Timescale |
+| **Permissive** | MIT, Apache-2.0, BSD, ISC, PostgreSQL, Matplotlib |
+| **Copyleft** | GPL, LGPL, AGPL, MPL, EPL, EUPL |
+| **Source-available** | SSPL, BUSL, Elastic, FSL, Sustainable Use, vendor-specific and model community licenses |
 | **Unknown / N/A** | anything else, or no `License` value |
 
 The catalogues include a `License` column (SPDX). The parser is **column-agnostic**: it

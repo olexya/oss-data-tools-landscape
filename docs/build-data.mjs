@@ -236,13 +236,11 @@ function buildRecord(category, section, header, cells) {
 // --- license families (kept in sync with the front-end) ----------------------
 
 function licenseFamily(license) {
-  if (!license) return 'Unknown';
-  const l = license.toLowerCase();
-  if (/\b(agpl)\b/.test(l)) return 'Copyleft';
-  if (/\b(lgpl|epl)\b/.test(l)) return 'Copyleft';
-  if (/\bgpl\b/.test(l)) return 'Copyleft';
-  if (/\b(sspl|bsl|busl|business source|elastic|fsl|rcl|redpanda community|sustainable use|tsl|timescale)\b/.test(l)) return 'Source-available';
-  if (/\b(mit|apache|bsd|isc|eupl|mpl|postgresql|matplotlib|cc-by|zlib|unlicense)\b/.test(l)) return 'Permissive';
+  const l = String(license || '').toLowerCase();
+  if (/ or /.test(l) && /\b(mit|apache|bsd)\b/.test(l)) return 'Permissive';
+  if (/\b(agpl|lgpl|gpl|mpl|epl|eupl)\b/.test(l)) return 'Copyleft';
+  if (/\b(sspl|bsl|busl|elastic|fsl|sustainable use|limited use|community|open webui|mineru|fastgpt|kimi|modified mit)\b/.test(l)) return 'Source-available';
+  if (/\b(mit|apache|bsd|isc|postgresql|matplotlib|cc-by|zlib|unlicense)\b/.test(l)) return 'Permissive';
   return 'Unknown';
 }
 

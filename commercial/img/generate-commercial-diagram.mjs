@@ -15,23 +15,29 @@ const OUTPUT_DIR = path.join(SCRIPT_DIR, '..');
 
 const CONFIG = {
     dimensions: {
-        width: 1200,
+        width: 1600,
         height: 800,
-        margin: { top: 50, right: 50, bottom: 50, left: 50 },
+        margin: { top: 70, right: 50, bottom: 40, left: 50 },
         platformHeight: 140,
         lineHeight: 16,
         subcategoryPadding: 10,
         toolsPadding: 10,
         logoWidth: 150,
-        logoHeight: 50
+        logoHeight: 50,
+        // Mise en page dynamique
+        catTitleSpace: 34,   // espace réservé au titre de catégorie
+        subTitleH: 20,       // hauteur du titre de sous-catégorie
+        subPad: 12,          // marge interne basse d'une sous-catégorie
+        subGap: 12,          // espace vertical entre sous-catégories
+        colGap: 24           // espace avant la bande Platform Management
     },
     fonts: {
         family: 'Helvetica',
         sizes: {
             title: '24px',
             category: '20px',
-            subcategory: '14px',
-            tools: 11
+            subcategory: '15px',
+            tools: 12
         }
     },
     colors: {
@@ -54,21 +60,20 @@ const MAIN_CATEGORIES = [
 ];
 
 // Utility Functions
-const cleanToolName = tool => tool.replace(/Apache\s+/g, '').trim();
-const formatToolsList = tools => tools.map(cleanToolName).join(', ');
+const formatToolsList = tools => tools.map(tool => tool.replace(/ \(.*\)$/, '')).join(', ');
 
 function embedImage(imageData) {
     return `data:image/png;base64,${Buffer.from(imageData).toString('base64')}`;
 }
 
-function createSVG() {
+function createSVG(width = CONFIG.dimensions.width, height = CONFIG.dimensions.height) {
     const dom = new JSDOM('<!DOCTYPE html><html><body></body></html>');
     const svg = d3.select(dom.window.document.body)
         .append('svg')
         .attr('xmlns', 'http://www.w3.org/2000/svg')
-        .attr('width', CONFIG.dimensions.width)
-        .attr('height', CONFIG.dimensions.height)
-        .attr('viewBox', `0 0 ${CONFIG.dimensions.width} ${CONFIG.dimensions.height}`)
+        .attr('width', width)
+        .attr('height', height)
+        .attr('viewBox', `0 0 ${width} ${height}`)
         .style('font-family', CONFIG.fonts.family);
     
     // Ajout d'un rectangle de fond pour forcer la couleur
@@ -87,20 +92,24 @@ function wrapText(text, maxWidth, fontSize) {
     const lines = [];
     let currentLine = [];
     let currentWidth = 0;
-    const averageCharWidth = fontSize * 0.55;
+    const averageCharWidth = fontSize * 0.6;
 
     words.forEach((word, index) => {
         const wordWithComma = index < words.length - 1 ? word + ', ' : word;
         const wordWidth = wordWithComma.length * averageCharWidth;
         
         if (currentWidth + wordWidth > maxWidth) {
-            if (currentLine.length > 0) {
-                lines.push(currentLine.join(', '));
-                currentLine = [word];
-                currentWidth = word.length * averageCharWidth;
-            } else {
-                lines.push(word);
-            }
+            if (currentLine.length > 0) lines.push(currentLine.join(', '));
+            // Nom plus large que la boîte : le couper entre deux mots.
+            let part = '';
+            word.split(' ').forEach(piece => {
+                if (part && (part.length + piece.length + 3) * averageCharWidth > maxWidth) {
+                    lines.push(part + ' ');
+                    part = piece;
+                } else part = part ? `${part} ${piece}` : piece;
+            });
+            currentLine = [part];
+            currentWidth = part.length * averageCharWidth;
         } else {
             currentLine.push(word);
             currentWidth += wordWidth;
@@ -112,36 +121,19 @@ function wrapText(text, maxWidth, fontSize) {
     }
 
     return lines.map((line, index, array) => 
-        index < array.length - 1 && !line.endsWith(', ') ? line + ',' : line
+        index < array.length - 1 && !line.endsWith(' ') ? line + ',' : line
     );
 }
 
-function addWrappedText(svg, text, x, y, maxWidth, fontSize, maxHeight, boxHeight) {
-    const lines = wrapText(text, maxWidth, fontSize);
-    const totalHeight = lines.length * CONFIG.dimensions.lineHeight;
-    const totalContentHeight = totalHeight + 25;
-    const startY = y + (boxHeight - totalContentHeight) / 2 + 5;
+// Mesure le nombre de lignes d'outils pour une largeur donnée (sert au calcul de hauteur).
+function measureTools(tools, maxWidth) {
+    return wrapText(formatToolsList(tools), maxWidth, CONFIG.fonts.sizes.tools);
+}
 
-    let actualHeight = 0;
-    lines.forEach((line, i) => {
-        if (i * CONFIG.dimensions.lineHeight < maxHeight) {
-            svg.append('text')
-                .attr('x', x)
-                .attr('y', startY + 25 + (i * CONFIG.dimensions.lineHeight))
-                .attr('text-anchor', 'middle')
-                .attr('font-size', `${fontSize}px`)
-                .attr('font-family', CONFIG.fonts.family)
-                .text(line);
-            actualHeight = (i + 1) * CONFIG.dimensions.lineHeight;
-        }
-    });
-
-    return {
-        totalHeight: actualHeight + 25,
-        startY: startY,
-        endY: startY + actualHeight + 25,
-        titleY: startY + 15
-    };
+// Hauteur de boîte nécessaire pour une sous-catégorie (titre + lignes + marge).
+function subcatBoxHeight(lines) {
+    const { subTitleH, lineHeight, subPad } = CONFIG.dimensions;
+    return subTitleH + Math.max(1, lines.length) * lineHeight + subPad;
 }
 
 function drawBox(svg, x, y, width, height, fill = CONFIG.colors.subBoxBackground, stroke = '#E0E0E0') {
@@ -168,252 +160,197 @@ function drawTitle(svg, text, x, y, { fontSize = CONFIG.fonts.sizes.category, co
 
 function addLogo(svg, logoPath) {
     try {
-        // Try to load logo from parent img folder
-        const parentLogoPath = path.join(SCRIPT_DIR, '..', '..', 'img', 'logo.png');
-        if (fs.existsSync(parentLogoPath)) {
-            const imageData = fs.readFileSync(parentLogoPath);
-            const base64Image = embedImage(imageData);
-            
-            const logoX = CONFIG.dimensions.width - CONFIG.dimensions.margin.right - CONFIG.dimensions.logoWidth;
-            const logoY = CONFIG.dimensions.margin.top - 40;
+        const imageData = fs.readFileSync(path.join(SCRIPT_DIR, logoPath));
+        const base64Image = embedImage(imageData);
+        
+        const logoX = CONFIG.dimensions.width - CONFIG.dimensions.margin.right - CONFIG.dimensions.logoWidth;
+        const logoY = CONFIG.dimensions.margin.top - 40;
 
-            svg.append('image')
-                .attr('x', logoX)
-                .attr('y', logoY)
-                .attr('width', CONFIG.dimensions.logoWidth)
-                .attr('height', CONFIG.dimensions.logoHeight)
-                .attr('href', base64Image);
-        }
+        svg.append('image')
+            .attr('x', logoX)
+            .attr('y', logoY)
+            .attr('width', CONFIG.dimensions.logoWidth)
+            .attr('height', CONFIG.dimensions.logoHeight)
+            .attr('href', base64Image);
     } catch (error) {
         console.error('Error adding logo:', error);
     }
 }
 
-function drawSubcategory(svg, subcat, tools, position) {
-    const { x, y, width, height, maxWidth, maxHeight } = position;
-    
-    drawBox(svg, x, y, width, height);
-    
-    const formattedTools = formatToolsList(tools);
-    const toolsInfo = addWrappedText(
-        svg,
-        formattedTools,
-        x + width / 2,
-        y,
-        maxWidth,
-        CONFIG.fonts.sizes.tools,
-        maxHeight,
-        height
-    );
+// Dessine une sous-catégorie : boîte dimensionnée au contenu, titre en haut,
+// outils alignés sous le titre (jamais centrés → pas de débordement).
+function drawSubcategory(svg, subcat, lines, position) {
+    const { x, y, width, height } = position;
+    const { subTitleH, lineHeight } = CONFIG.dimensions;
 
-    drawTitle(svg, subcat, x + width / 2, toolsInfo.titleY - 5, {
+    drawBox(svg, x, y, width, height);
+
+    drawTitle(svg, subcat, x + width / 2, y + 15, {
         fontSize: CONFIG.fonts.sizes.subcategory,
         color: CONFIG.colors.subcategoryText
     });
 
-    return toolsInfo;
+    lines.forEach((line, i) => {
+        svg.append('text')
+            .attr('x', x + width / 2)
+            .attr('y', y + subTitleH + 14 + (i * lineHeight))
+            .attr('text-anchor', 'middle')
+            .attr('font-size', `${CONFIG.fonts.sizes.tools}px`)
+            .attr('font-family', CONFIG.fonts.family)
+            .text(line);
+    });
 }
 
-// Commercial-specific data - synchronized with Markdown files
-function getCommercialData() {
-    return {
-        'Ingestion and Transport': {
-            'ETL/ELT Platforms': [
-                'Fivetran', 'Stitch', 'Matillion', 'Informatica IDMC', 
-                'Hevo Data', 'Rivery', 'AWS Glue', 'Azure Data Factory'
-            ],
-            'Event Streaming': [
-                'Confluent Cloud', 'Amazon Kinesis', 'Azure Event Hubs', 
-                'Google Pub/Sub', 'Amazon MSK', 'Solace', 'WarpStream'
-            ],
-            'Log & Observability': [
-                'Splunk', 'Datadog', 'New Relic', 'Elastic Cloud', 
-                'Sumo Logic', 'Cribl', 'Coralogix'
-            ],
-            'CDC Solutions': [
-                'Striim', 'Arcion', 'Qlik Replicate', 'HVR', 
-                'AWS DMS', 'Google Datastream'
-            ]
-        },
-        'Storage': {
-            'File Layer': [
-                'Amazon S3', 'Azure Blob Storage', 'Google Cloud Storage', 
-                'Wasabi', 'Backblaze B2', 'Cloudflare R2'
-            ],
-            'Object Storage': [
-                'NetApp StorageGRID', 'Dell ECS', 'Pure Storage FlashBlade', 
-                'Hitachi Content Platform', 'IBM Cloud Object Storage'
-            ],
-            'Metadata Layer': [
-                'Snowflake', 'BigQuery', 'Redshift', 'Azure Synapse', 
-                'Databricks Lakehouse', 'Teradata Vantage', 'Firebolt', 
-                'Dremio Cloud', 'Starburst Galaxy', 'Tabular', 'Motherduck'
-            ],
-            'Data Modeling': [
-                'dbt Cloud', 'Coalesce', 'Dataform', 'Prophecy', 
-                'Alteryx', 'Datameer', 'erwin Data Modeler'
-            ]
-        },
-        'Query and Processing': {
-            'Stream Processing': [
-                'Confluent ksqlDB', 'Kinesis Analytics', 'Azure Stream Analytics',
-                'Google Dataflow', 'Decodable', 'Materialize Cloud'
-            ],
-            'Batch Processing': [
-                'Databricks', 'AWS EMR', 'Google Dataproc', 
-                'Qubole', 'Cloudera'
-            ],
-            'Transformation': [
-                'dbt Cloud', 'Coalesce', 'Dataform', 
-                'Prophecy', 'Alteryx'
-            ],
-            'Query Engines': [
-                'Starburst Galaxy', 'Dremio', 'Athena', 
-                'Snowflake', 'BigQuery'
-            ]
-        },
-        'Analysis and Output': {
-            'Enterprise BI': [
-                'Tableau', 'Power BI', 'Looker', 'Qlik Sense', 
-                'ThoughtSpot', 'MicroStrategy', 'Domo'
-            ],
-            'Modern BI': [
-                'Mode', 'Sigma', 'Hex', 'Preset', 
-                'Lightdash', 'Omni'
-            ],
-            'Monitoring': [
-                'Grafana Cloud', 'Datadog Dashboards', 'New Relic', 
-                'Elastic Kibana', 'Chronosphere'
-            ],
-            'Product Analytics': [
-                'Amplitude', 'Mixpanel', 'Heap', 'Pendo', 
-                'FullStory', 'Posthog Cloud'
-            ]
-        },
-        'Platform Management': {
-            'Orchestration': [
-                'Astronomer', 'Dagster Cloud', 'Prefect Cloud', 
-                'dbt Cloud', 'Kestra Cloud', 'Google Composer'
-            ],
-            'Data Catalog': [
-                'Alation', 'Collibra', 'Atlan', 'Secoda', 
-                'Select Star', 'Unity Catalog', 'Dataplex'
-            ],
-            'Data Quality': [
-                'Monte Carlo', 'Bigeye', 'Soda Cloud', 'Anomalo', 
-                'Metaplane', 'Great Expectations Cloud'
-            ],
-            'Security & Access': [
-                'Immuta', 'Privacera', 'BigID', 'Securiti', 
-                'Satori', 'Okera'
-            ]
-        }
+function parseMarkdownFiles() {
+    const files = {
+        'ingestion': '../01.ingestion_and_transport.md',
+        'storage': '../02.storage.md',
+        'query': '../03.query_and_processing.md',
+        'analysis': '../04.analysis_and_output.md',
+        'platform': '../05.platform_management.md'
     };
+
+    const categoryMapping = {
+        'ingestion': 'Ingestion and Transport',
+        'storage': 'Storage',
+        'query': 'Query and Processing',
+        'analysis': 'Analysis and Output',
+        'platform': 'Platform Management'
+    };
+
+    const data = Object.values(categoryMapping).reduce((acc, cat) => ({ ...acc, [cat]: {} }), {});
+
+    for (const [category, file] of Object.entries(files)) {
+        try {
+            const filePath = path.join(SCRIPT_DIR, file);
+            const content = fs.readFileSync(filePath, 'utf8');
+            const sections = content.split('\n## Tool Details')[0].split('###');
+            
+            sections.forEach(section => {
+                if (!section.trim()) return;
+                
+                const lines = section.trim().split('\n');
+                const title = lines[0].trim();
+                const tools = lines
+                    .filter(line => line.includes('|'))
+                    .filter(line => !line.includes('Tool |') && !line.includes('---|'))
+                    .map(line => line.split('|')[1]?.trim())
+                    .filter(Boolean);
+
+                if (tools.length > 0) {
+                    data[categoryMapping[category]][title] = tools;
+                }
+            });
+        } catch (error) {
+            console.error(`Error reading file ${file}:`, error);
+        }
+    }
+
+    return data;
 }
 
 function generateDiagram(data) {
-    const svg = createSVG();
-    const { margin, width, height, platformHeight } = CONFIG.dimensions;
-    
-    // Main border
-    drawBox(svg, margin.left, margin.top, width - margin.left - margin.right, 
-        height - margin.top - margin.bottom, 'none', CONFIG.colors.border);
+    const d = CONFIG.dimensions;
+    const { margin } = d;
+    const width = d.width;
+    const usableWidth = width - margin.left - margin.right;
+    const columnWidth = usableWidth / MAIN_CATEGORIES.length;
+    const subWidthInner = columnWidth - 40;     // largeur d'une boîte de sous-catégorie
+    const subTextWidth = subWidthInner - 16;    // largeur utile pour le texte (marge)
 
-    // Add logo
-    addLogo(svg, 'logo.png');
-
-    // Main title - Commercial version
-    drawTitle(svg, 'Commercial Data Tools Landscape', margin.left + 10, margin.top - 20, {
-        fontSize: CONFIG.fonts.sizes.title,
-        color: CONFIG.colors.titleText,
-        anchor: 'left'
-    });
-
-    // Calculate layout dimensions
-    const columnWidth = (width - margin.left - margin.right) / MAIN_CATEGORIES.length;
-    const columnHeight = height - margin.top - margin.bottom - platformHeight - 40;
-
-    // Draw main categories
-    MAIN_CATEGORIES.forEach((category, i) => {
-        const x = margin.left + (i * columnWidth);
-        const y = margin.top + 40;
-        
-        // Category container
-        drawBox(svg, x + 10, y, columnWidth - 20, columnHeight - 50, CONFIG.colors.boxBackground);
-        
-        // Category title
-        drawTitle(svg, category, x + (columnWidth / 2), y - 10);
-
-        // Draw subcategories
-        const subcategories = data[category];
-        if (subcategories) {
-            const numSubcats = Object.keys(subcategories).length;
-            const subHeight = (columnHeight - 70) / numSubcats;
-            
-            Object.entries(subcategories).forEach(([subcat, tools], j) => {
-                drawSubcategory(svg, subcat, tools, {
-                    x: x + 20,
-                    y: y + (j * subHeight) + 15,
-                    width: columnWidth - 40,
-                    height: subHeight - 10,
-                    maxWidth: columnWidth - CONFIG.dimensions.toolsPadding,
-                    maxHeight: subHeight - 2 * CONFIG.dimensions.subcategoryPadding - 10
-                });
-            });
-        }
-    });
-
-    // Platform Management section
-    const platformY = height - margin.bottom - platformHeight - 10;
-    const platformWidth = width - margin.left - margin.right - 20;
-    
-    drawBox(svg, margin.left + 10, platformY, platformWidth, platformHeight, CONFIG.colors.boxBackground);
-    drawTitle(svg, 'Platform Management', width / 2, platformY - 12);
-
-    const platformData = data['Platform Management'];
-    if (platformData) {
-        const subWidth = platformWidth / Object.keys(platformData).length;
-        
-        Object.entries(platformData).forEach(([subcat, tools], i) => {
-            drawSubcategory(svg, subcat, tools, {
-                x: margin.left + 20 + (i * subWidth),
-                y: platformY + 10,
-                width: subWidth - 20,
-                height: platformHeight - 20,
-                maxWidth: subWidth - CONFIG.dimensions.toolsPadding,
-                maxHeight: platformHeight - 40
-            });
+    // 1) Mesurer chaque colonne principale (hauteur dictée par le contenu)
+    const colLayouts = MAIN_CATEGORIES.map(category => {
+        const subcategories = data[category] || {};
+        const subs = Object.entries(subcategories).map(([subcat, tools]) => {
+            const lines = measureTools(tools, subTextWidth);
+            return { subcat, lines, h: subcatBoxHeight(lines) };
         });
-    }
+        const contentSum = subs.reduce((s, sub) => s + sub.h, 0);         // somme des boîtes
+        const naturalH = contentSum + (subs.length + 1) * d.subGap;       // + intervalles
+        return { category, subs, contentSum, naturalH };
+    });
+    // Hauteur commune = colonne la plus haute → les autres répartissent l'espace
+    // en intervalles ÉGAUX (rééquilibrage vertical, pas de vide en bas).
+    const maxColH = Math.max(1, ...colLayouts.map(c => c.naturalH));
+
+    // 2) Mesurer la bande Platform Management (sous-catégories en ligne)
+    const platformData = data['Platform Management'] || {};
+    const pEntries = Object.entries(platformData);
+    const platformWidth = usableWidth - 20;
+    const pCellW = pEntries.length ? platformWidth / pEntries.length : platformWidth;
+    const pSubs = pEntries.map(([subcat, tools]) => ({
+        subcat, lines: measureTools(tools, pCellW - 24)
+    }));
+    const pMaxLines = Math.max(1, ...pSubs.map(s => s.lines.length));
+    const platformBandH = Math.max(d.platformHeight, d.subTitleH + pMaxLines * d.lineHeight + d.subPad + 10);
+
+    // 3) Hauteur de canvas dynamique
+    const colTop = margin.top + d.catTitleSpace;
+    const platformTitleH = 30;
+    const canvasHeight = colTop + maxColH + d.colGap + platformTitleH + platformBandH + 10 + margin.bottom;
+
+    const svg = createSVG(width, canvasHeight);
+
+    // Cadre principal + logo + titre
+    drawBox(svg, margin.left, margin.top, usableWidth, canvasHeight - margin.top - margin.bottom, 'none', CONFIG.colors.border);
+    addLogo(svg, '../../img/logo.png');
+    drawTitle(svg, 'Commercial Data Tools Landscape', margin.left + 10, margin.top - 24, {
+        fontSize: CONFIG.fonts.sizes.title, color: CONFIG.colors.titleText, anchor: 'left'
+    });
+
+    // 4) Colonnes principales (sous-catégories empilées selon leur hauteur réelle)
+    colLayouts.forEach((col, i) => {
+        const x = margin.left + i * columnWidth;
+        drawBox(svg, x + 10, colTop, columnWidth - 20, maxColH, CONFIG.colors.boxBackground);
+        drawTitle(svg, col.category, x + columnWidth / 2, colTop - 10);
+        const n = col.subs.length;
+        const gap = n > 0 ? (maxColH - col.contentSum) / (n + 1) : d.subGap;  // intervalles égaux
+        let cursorY = colTop + gap;
+        col.subs.forEach(sub => {
+            drawSubcategory(svg, sub.subcat, sub.lines, { x: x + 20, y: cursorY, width: subWidthInner, height: sub.h });
+            cursorY += sub.h + gap;
+        });
+    });
+
+    // 5) Platform Management (bande horizontale dynamique)
+    const platformY = colTop + maxColH + d.colGap + platformTitleH;
+    drawBox(svg, margin.left + 10, platformY, platformWidth, platformBandH, CONFIG.colors.boxBackground);
+    drawTitle(svg, 'Platform Management', width / 2, platformY - 12);
+    pSubs.forEach((sub, i) => {
+        drawSubcategory(svg, sub.subcat, sub.lines, {
+            x: margin.left + 20 + i * pCellW, y: platformY + 10, width: pCellW - 20, height: platformBandH - 20
+        });
+    });
 
     return svg.node().outerHTML;
 }
 
-async function convertSvgToPng(svgString, outputPath) {
+async function convertSvgToPng(svgString, outputPath, scale = 2) {
     try {
         const svg = Buffer.from(svgString);
-        
+        // Dimensions réelles lues sur le SVG racine (layout dynamique) → resize proportionnel.
+        const m = svgString.match(/<svg[^>]*\bwidth="(\d+)"[^>]*\bheight="(\d+)"/);
+        const baseW = m ? parseInt(m[1], 10) : CONFIG.dimensions.width;
+        const baseH = m ? parseInt(m[2], 10) : CONFIG.dimensions.height;
+
         await sharp(svg, {
-            density: 400,
-            background: { r: 255, g: 245, b: 230, alpha: 1 },
+            density: 200, // DPI raisonnable (les images peuvent être hautes)
+            background: { r: 255, g: 255, b: 255, alpha: 1 },
             limitInputPixels: false
         })
         .resize({
-            width: 2400,
-            height: 1600,
+            width: Math.round(baseW * scale),
+            height: Math.round(baseH * scale),
             fit: 'fill',
             position: 'center'
         })
         .png({
             compressionLevel: 9,
-            palette: false,
+            palette: true, // Aplats de couleur : fichier bien plus léger, rendu identique
             quality: 100,
-            effort: 10,
-            progressive: true,
-            adaptiveFiltering: true,
-            colours: 256
+            effort: 10
         })
-        .withMetadata()
+        .withMetadata() // Préserve les métadonnées
         .toFile(outputPath);
 
         console.log('PNG file generated successfully!');
@@ -425,18 +362,17 @@ async function convertSvgToPng(svgString, outputPath) {
 
 async function main() {
     try {
-        const data = getCommercialData();
+        const data = parseMarkdownFiles();
         const svg = generateDiagram(data);
         
         // Save SVG file
         const svgOutputPath = path.join(OUTPUT_DIR, 'commercial_infrastructure.svg');
         fs.writeFileSync(svgOutputPath, svg);
-        console.log('SVG file generated successfully at:', svgOutputPath);
+        console.log('SVG file generated successfully!');
 
         // Save PNG file
         const pngOutputPath = path.join(OUTPUT_DIR, 'commercial_platform.png');
         await convertSvgToPng(svg, pngOutputPath);
-        console.log('PNG file generated at:', pngOutputPath);
     } catch (error) {
         console.error('Error in generation process:', error);
         process.exit(1);
@@ -451,5 +387,4 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     });
 }
 
-export { generateDiagram, getCommercialData };
-
+export { generateDiagram, parseMarkdownFiles };

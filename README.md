@@ -19,15 +19,16 @@ an inventory by function, a classification by data flow, licenses, and an intera
 
 **Cross-cutting analyses** — the same tools, seen differently:
 
-- [Classification by data flow](06.classification_par_flux.md) — streaming / micro-batching / batching
-- [Flow × Function matrix](07.matrice_flux_fonction.md) — each tool mapped to its function and flow
-- [Visualisations](08.visualisations_classification.md) — diagrams (heatmaps, pipelines, decision trees)
+- [Classification by data flow](06.classification_par_flux.md) — streaming / micro-batching / batching, as documented by each tool
+- [Flow × Function matrix](07.matrice_flux_fonction.md) — function and documented processing modes
+- [Visualisations](08.visualisations_classification.md) — counts, example architectures, decision tree
 
 **Resources**:
 
 - [Interactive report](docs/) — search, filter and sort every tool (table view, top/flop, recent/stale)
 - [Licenses](09.licenses.md) — license families, limits and possibilities
-- [Profile guides](company/) — recommended stacks by company size
+- [Commercial landscape](commercial/) — commercial products covering the same functions
+- [Profile guides](company/) — example stacks by context
 
 **Sister project**: [OSS AI Tools Landscape](https://github.com/olexya/oss-ai-tools-landscape),
 the same approach applied to AI platforms.
@@ -57,26 +58,25 @@ The open-source community has developed numerous solutions covering the whole da
 While this diversity is a testament to the field's innovation, it makes decision-making
 complex and time-consuming for teams building or evolving their data infrastructure.
 
-### Our approach: tailored filters for informed decisions
+### How to read the tables
 
-To help with the choice, we propose a set of filters that take into account factors such as:
+- **Meets Criteria** is "Yes" when a project has more than 40 contributors, more than 500 stars
+  and a commit in the last 12 months, is not archived, and is not declared unmaintained by its authors.
+- Stopped projects stay listed with "No" and the date of their last update.
+- **Creation Date** is the creation date of the GitHub repository; a project may be older.
+- **Last Release** is the latest release, or the latest version tag when a project publishes no release.
+  "No release" means that the repository has neither.
+- **Contributors** are those counted by GitHub.
+- Stars measure visibility, not quality.
+- Some solutions are source-available rather than open source: see [Licenses](09.licenses.md).
 
-1. Company size and scale of data operations
-2. Industry-specific requirements and regulations
-3. Existing technology stack and integration needs
-4. Performance and scalability needs
-5. Level of in-house expertise and resources
-6. Long-term maintainability and community support
+### Method
 
-By applying these filters, the vast catalogue is narrowed down to a manageable selection
-of high-value tools for each use case.
-
-### Benefits
-
-- **Time-saving**: less time spent researching and evaluating unsuitable options.
-- **Tailored recommendations**: aligned with the context and goals.
-- **Risk mitigation**: avoid tools that scale or integrate poorly.
-- **Informed decisions**: a structured approach to comparison and selection.
+- Figures, dates and licenses come from GitHub and are refreshed automatically twice a week.
+- Descriptions, licenses GitHub does not recognize, and processing modes were checked on
+  official sources in January 2027. What could not be confirmed is left out.
+- The site is published only if every listed tool has complete information.
+- This list is not exhaustive. Corrections are welcome through an issue.
 
 ## A working prototype
 
