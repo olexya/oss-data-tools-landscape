@@ -140,15 +140,9 @@ def last_release_date(info):
 
 
 def update_note(tool, description, info):
-    """Tient à jour la mention finale d'une description : archivé, non maintenu, ou inactif depuis un an."""
+    """Tient à jour la mention finale d'une description : date du dernier commit si l'outil est archivé, non maintenu ou inactif depuis un an."""
     last_commit = last_commit_date(info)
     note = ""
-    if info["isArchived"]:
-        note = " Archived by its authors."
-    elif status(tool) == "unmaintained":
-        note = " No longer actively maintained."
-    elif status(tool) == "maintenance":
-        note = " In maintenance mode, according to its authors."
     if last_commit and (info["isArchived"] or status(tool) == "unmaintained" or not is_recent(last_commit)):
         note += f" Last updated: {show_date(last_commit)}."
     return STATUS_NOTE.sub("", description, count=1) + note
