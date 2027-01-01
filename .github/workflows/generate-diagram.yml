@@ -1,82 +1,42 @@
 name: Generate and Deploy Diagram
 
 on:
-  schedule:
-    - cron: '0 0 1 * *'
+  push:
+    branches: [main]
+    paths:
+      - '0[1-5].*.md'
+      - 'img/**'
   workflow_dispatch:
 
+# Jeton fourni par GitHub à chaque exécution : aucune clé à renouveler.
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
-  build-and-deploy:
+  generate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    
+    timeout-minutes: 15
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-      with:
-        token: ${{ secrets.PAT_TOKEN }}
-        ref: main
-        fetch-depth: 0
+      - uses: actions/checkout@v7
 
-    - name: Git Pull Latest
-      run: |
-        git config user.name "github-actions[bot]"
-        git config user.email "github-actions[bot]@users.noreply.github.com"
-        git fetch origin main
-        git reset --hard origin/main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: img/package-lock.json
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
+      - name: Generate diagram
+        working-directory: img
+        run: |
+          npm ci
+          node generate-diagram.mjs
 
-    - name: Create package.json
-      run: |
-        cat > package.json << EOL
-        {
-          "name": "data-infrastructure-diagram",
-          "version": "1.0.0",
-          "description": "Data Infrastructure Diagram Generator",
-          "type": "module",
-          "main": "img/generate-diagram.mjs",
-          "scripts": {
-            "generate": "node img/generate-diagram.mjs"
-          },
-          "dependencies": {
-            "d3": "^7.8.5",
-            "jsdom": "^22.1.0",
-            "sharp": "^0.32.6"
-          }
-        }
-        EOL
-
-    - name: Install dependencies
-      run: npm install
-
-    - name: Generate diagrams
-      run: npm run generate
-
-    - name: Add date to commit message
-      run: |
-        echo "CURRENT_DATE=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
-
-    - name: Commit and Push Changes
-      run: |
-        git add data_infrastructure.svg platform.png img/generate-diagram.mjs
-        if git diff --staged --quiet; then
-          echo "No changes to commit"
-        else
-          git commit -m "Update infrastructure diagrams for ${{ env.CURRENT_DATE }} [skip ci]"
-          git push https://${{ secrets.PAT_TOKEN }}@github.com/${{ github.repository }}.git HEAD:main
-        fi
-
-    - name: Upload artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: infrastructure-diagrams-${{ env.CURRENT_DATE }}
-        path: |
-          data_infrastructure.svg
-          platform.png
-        compression-level: 9
-        retention-days: 90
+      - name: Commit, push and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/commit_and_publish.sh "Update infrastructure diagram [automated]" data_infrastructure.svg platform.png
