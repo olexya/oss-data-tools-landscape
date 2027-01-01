@@ -2,9 +2,9 @@
     "name": "data-infrastructure-diagram",
     "version": "1.0.0",
     "description": "Data Infrastructure Diagram Generator",
-    "main": "img/generate-diagram.js",
+    "main": "generate-diagram.mjs",
     "scripts": {
-      "generate": "node img/generate-diagram.js"
+      "generate": "node generate-diagram.mjs"
     },
     "dependencies": {
       "d3": "^7.8.5",

@@ -1,52 +1,38 @@
-# .github/workflows/update-tools-inventory.yml
 name: Update Tools Inventory
+
 on:
   schedule:
-    - cron: '0 22 * * 0'  # Dimanche à 22h00
-    - cron: '0 22 * * 3'  # Mercredi à 22h00
-  workflow_dispatch:      # Permet aussi le déclenchement manuel
+    - cron: '0 22 * * 0'  # Dimanche à 22h00 UTC
+    - cron: '0 22 * * 3'  # Mercredi à 22h00 UTC
+  workflow_dispatch:
+
+# Jeton fourni par GitHub à chaque exécution : aucune clé à renouveler.
+permissions:
+  contents: write
+  actions: write
+
+# Un seul robot écrit dans le dépôt à la fois.
+concurrency:
+  group: repository-writes
+  cancel-in-progress: false
 
 jobs:
   update-inventory:
     runs-on: ubuntu-latest
-    env:
-      PAT: ${{ secrets.PAT_TOKEN }}
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
         with:
-          fetch-depth: 0
-          token: ${{ secrets.PAT_TOKEN }}
-          
-      - name: Set up Python
-        uses: actions/setup-python@v5  # Mise à jour vers v5
-        with:
-          python-version: '3.10'
-          node-version: '20'  # Spécifier Node.js 20
-          
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install requests python-dateutil pytz pandas
-          
+          python-version: '3.13'
+
       - name: Update inventory files
         env:
-          GITHUB_TOKEN: ${{ secrets.PAT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python .github/scripts/update_tools_inventory.py
 
-      - name: Configure Git
-        run: |
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git config --global user.name "github-actions[bot]"
-
-      - name: Commit and push changes
+      - name: Commit, push and publish
         env:
-          GH_TOKEN: ${{ secrets.PAT_TOKEN }}
-        run: |
-          if [[ -n "$(git status --porcelain)" ]]; then
-            git add -A
-            git commit -m "Update tools inventory [automated]"
-            git push origin main
-          else
-            echo "No changes to commit"
-          fi
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/commit_and_publish.sh "Update tools inventory [automated]" 0[1-5].*.md

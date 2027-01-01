@@ -284,7 +284,7 @@ function generateDiagram(data) {
     // 3) Hauteur de canvas dynamique
     const colTop = margin.top + d.catTitleSpace;
     const platformTitleH = 30;
-    const canvasHeight = colTop + maxColH + d.colGap + platformTitleH + platformBandH + margin.bottom;
+    const canvasHeight = colTop + maxColH + d.colGap + platformTitleH + platformBandH + 10 + margin.bottom;
 
     const svg = createSVG(width, canvasHeight);
 
@@ -342,13 +342,10 @@ async function convertSvgToPng(svgString, outputPath, scale = 2) {
             position: 'center'
         })
         .png({
-            compressionLevel: 9, // Compression maximale
-            palette: false, // Pas de palette pour garder la qualité maximale
+            compressionLevel: 9,
+            palette: true, // Aplats de couleur : fichier bien plus léger, rendu identique
             quality: 100,
-            effort: 10, // Effort maximal de compression
-            progressive: true,
-            adaptiveFiltering: true, // Filtre adaptatif pour une meilleure compression
-            colours: 256 // Nombre de couleurs optimal pour le web
+            effort: 10
         })
         .withMetadata() // Préserve les métadonnées
         .toFile(outputPath);
